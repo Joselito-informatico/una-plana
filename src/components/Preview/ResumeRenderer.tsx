@@ -11,7 +11,7 @@ export const ResumeRenderer = () => {
   const config      = THEME_CONFIGS[activeTheme];
 
   if (activeTheme === 'ats') return <ATSLayout resume={resume} />;
-  if (activeTheme === 'classic') return <ClassicLayout resume={resume} accentColor={config.accentColor} />;
+  if (activeTheme === 'classic') return <ClassicLayout resume={resume} />;
   return <ModernLayout resume={resume} accentColor={config.accentColor} pageFormat={pageFormat} />;
 };
 
@@ -169,7 +169,7 @@ const ModernLayout = ({ resume, accentColor }: { resume: Resume; accentColor: st
   );
 };
 
-const ClassicLayout = ({ resume, accentColor }: { resume: Resume; accentColor: string }) => {
+const ClassicLayout = ({ resume }: { resume: Resume }) => {
   const { personalInfo, experience, education, skills, languages } = resume;
   return (
     <div className="flex flex-col h-full text-gray-900 text-xs font-serif">
