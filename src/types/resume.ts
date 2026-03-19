@@ -1,53 +1,86 @@
-export type SocialLink = {
-  network: string;
-  username: string;
-  url: string;
-};
+export interface PersonalInfo {
+  name:        string;
+  title:       string;
+  email:       string;
+  phone:       string;
+  location:    string;
+  website?:    string;
+  linkedin?:   string;
+  github?:     string;
+  summary:     string;
+}
 
-export type ResumeBasics = {
-  name: string;
-  label: string;
-  email: string;
-  image?: string;
-  phone: string;
-  website?: string;
-  summary: string;
-  location?: {
-    city: string;
-    country: string;
-  };
-  profiles: SocialLink[];
-};
+export interface Experience {
+  id:          string;
+  company:     string;
+  role:        string;
+  location:    string;
+  startDate:   string;
+  endDate:     string | null;
+  current:     boolean;
+  description: string;
+  highlights:  string[];
+}
 
-export type ResumeSectionItem = {
-  id: string;
-  title: string;
-  subtitle?: string;
-  date?: string;
-  description?: string;
-  tags?: string[];
-  url?: string;
-};
+export interface Education {
+  id:          string;
+  institution: string;
+  degree:      string;
+  field:       string;
+  location:    string;
+  startDate:   string;
+  endDate:     string | null;
+  current:     boolean;
+  gpa?:        string;
+  honors?:     string;
+}
 
-export type ResumeSection = {
-  id: string;
-  title: string;
-  type: 'experience' | 'education' | 'projects' | 'skills' | 'custom' | 'languages' | 'courses';
-  layout: 'main' | 'sidebar';
-  items: ResumeSectionItem[];
-};
+export interface Skill {
+  id:       string;
+  name:     string;
+  level?:   'básico' | 'intermedio' | 'avanzado' | 'experto';
+  category: string;
+}
 
-export type ResumeSettings = {
-  theme: 'modern' | 'classic';
-  paperSize: 'A4' | 'Letter';
-  density: 'compact' | 'normal' | 'spacious';
-  font: 'sans' | 'serif' | 'mono';
-  atsMode: boolean;
+export interface Project {
+  id:           string;
+  name:         string;
+  description:  string;
+  url?:         string;
+  highlights:   string[];
+  technologies: string[];
+}
+
+export interface Certification {
+  id:            string;
+  name:          string;
+  issuer:        string;
+  date:          string;
+  expiryDate?:   string | null;
+  url?:          string;
+  credentialId?: string;
+}
+
+export interface Resume {
+  personalInfo:   PersonalInfo;
+  experience:     Experience[];
+  education:      Education[];
+  skills:         Skill[];
+  projects:       Project[];
+  certifications: Certification[];
+  languages:      { id: string; language: string; level: string }[];
+}
+
+export type ThemeKey   = 'modern' | 'classic' | 'minimal' | 'ats';
+export type PanelKey   = 'json' | 'form' | 'split';
+export type PageFormat = 'A4' | 'Letter';
+
+export interface ThemeConfig {
+  key:         ThemeKey;
+  label:       string;
+  description: string;
+  fontHeading: string;
+  fontBody:    string;
   accentColor: string;
-};
-
-export type ResumeData = {
-  settings: ResumeSettings;
-  basics: ResumeBasics;
-  sections: ResumeSection[];
-};
+  isAts:       boolean;
+}
