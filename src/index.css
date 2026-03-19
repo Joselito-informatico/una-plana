@@ -2,33 +2,46 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: dark;
+@layer base {
+  :root {
+    --font-sans:   'Geist', system-ui, sans-serif;
+    --font-resume: 'Georgia', 'Times New Roman', serif;
+    --font-mono:   'JetBrains Mono', 'Fira Code', monospace;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    -webkit-font-smoothing:  antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-gray-950 text-gray-100 m-0 p-0 overflow-hidden;
+    font-family: Inter, system-ui, sans-serif;
+    height: 100dvh;
+  }
+
+  ::-webkit-scrollbar       { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-gray-700 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-gray-600; }
 }
 
-body {
-  @apply bg-gray-950 text-gray-100 m-0 p-0 overflow-hidden;
-  font-family: Inter, system-ui, sans-serif;
+@layer utilities {
+  .scrollbar-hidden {
+    -ms-overflow-style: none;
+    scrollbar-width:    none;
+  }
+  .scrollbar-hidden::-webkit-scrollbar { display: none; }
 }
 
-/* Scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  @apply bg-gray-700 rounded;
-}
-
-/* --- ESTILOS DE IMPRESIÓN --- */
+/* ─── Estilos de impresión ───────────────────────────────────────────────── */
 @media print {
   @page {
-    margin: 12mm; 
-    padding: 12mm !important;
-    size: auto; 
+    margin: 0;
+    size: A4;
   }
 
   html, body {
@@ -37,44 +50,67 @@ body {
     overflow: visible !important;
   }
 
+  main {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Ocultar panel del editor */
+  main > section:first-child { display: none !important; }
+
+  /* Preview ocupa todo */
+  main > section:last-child {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Ocultar SOLO los toolbars de la app — no el header del CV */
+  main > section:last-child > div > header {
+    display: none !important;
+  }
+
+  /* Canvas sin fondo ni padding */
+  main > section:last-child > div > div {
+    background: white !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
   #print-area {
     position: relative !important;
     width: 100% !important;
     height: auto !important;
-    top: auto !important;
-    left: auto !important;
-    transform: none !important; 
+    transform: none !important;
     margin: 0 !important;
     padding: 0 !important;
     display: block !important;
   }
 
+  /* El padding: 12mm inline de #resume-paper actúa como margen */
   #resume-paper {
     width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
+    min-height: auto !important;
     box-shadow: none !important;
     border: none !important;
     background: white !important;
-    min-height: 100vh;
   }
 
   * {
     -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
+    print-color-adjust:         exact !important;
   }
 
-  /* --- NUEVAS REGLAS ANTI-RUPTURA DE PÁGINA --- */
-  
-  /* Evita que un elemento (como un trabajo o proyecto) se parta por la mitad */
+  .no-print { display: none !important; }
+
   .break-inside-avoid {
-    break-inside: avoid !important;
+    break-inside:      avoid !important;
     page-break-inside: avoid !important;
   }
-  
-  /* Evita que se rompa la página justo después de este elemento (para títulos) */
+
   .break-after-avoid {
-    break-after: avoid !important;
+    break-after:      avoid !important;
     page-break-after: avoid !important;
   }
 }
