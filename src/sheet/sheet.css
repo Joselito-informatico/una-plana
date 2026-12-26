@@ -6,8 +6,6 @@
 /* 100cqw es el ancho del marco: la hoja completa se escala con él, sin JavaScript. */
 .sheet-frame { container-type: inline-size; width: 100%; }
 .sheet {
-  display: flex;
-  flex-direction: column;
   background: #fff;
   color: #1d2033;
   overflow-wrap: anywhere;
@@ -32,23 +30,14 @@
 .sheet li::before { content: '•'; position: absolute; left: calc(1 * var(--pt)); }
 .sheet .sheet-ghost { color: #767b90 !important; font-weight: 400; }
 
-/* Renglones cada 24 pt y margen rojo, como la plana de un cuaderno. */
-.sheet-lines {
-  flex: 1;
-  margin-top: calc(18 * var(--pt));
-  background:
-    linear-gradient(#f2a4a0, #f2a4a0) calc(48 * var(--pt)) 0 / max(1px, calc(1 * var(--pt))) 100% no-repeat,
-    repeating-linear-gradient(#c5d3ef00 0 calc(22 * var(--pt)), #b4c6ea calc(23 * var(--pt)), #c5d3ef00 calc(24 * var(--pt)));
-}
-
 /* Al imprimir desde el navegador sale solo la hoja, sin la página que la rodea. */
 .print-only { display: none; }
 @media print {
   html, body { background: #fff; }
   #root > :not(.print-only) { display: none; }
   .print-only { display: block; }
-  .print-only .sheet { display: block; min-height: 0 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .print-only :is(.sheet-lines, .sheet-ghost) { display: none; }
+  .print-only .sheet { min-height: 0 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .print-only .sheet-ghost { display: none; }
   .print-only section > div { break-inside: avoid; }
   .print-only h3 { break-after: avoid; }
 }

@@ -6,7 +6,7 @@ import { SheetPreview } from './SheetPreview';
 const PAGE_SIZE: Record<Cv['style']['paper'], string> = { carta: 'letter', a4: 'A4' };
 
 /**
- * Lo único que sale al imprimir desde el navegador (Ctrl+P): la hoja derecha y sin renglones.
+ * Lo único que sale al imprimir desde el navegador (Ctrl+P): la hoja, sin la página que la rodea.
  * En la portada, si todavía no hay nada escrito, se imprime el ejemplo que se está viendo.
  */
 export function PrintSheet({ onWelcome }: { onWelcome: boolean }) {
