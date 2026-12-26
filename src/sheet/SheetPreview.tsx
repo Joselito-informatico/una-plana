@@ -32,10 +32,7 @@ function Section({ section, color }: { section: SheetSection; color: string }) {
   );
 }
 
-/**
- * La hoja en pantalla. Mientras falta contenido se ven los renglones y el margen rojo de una plana de
- * cuaderno, que se van tapando a medida que se llena. Los renglones no salen en el PDF.
- */
+/** La hoja en pantalla. Usa el mismo contenido que el PDF (ver toSheet.ts). */
 export function SheetPreview({ cv, label }: { cv: Cv; label: string }) {
   const sheet = toSheet(cv);
   const design = DESIGNS[cv.style.design];
@@ -81,7 +78,6 @@ export function SheetPreview({ cv, label }: { cv: Cv; label: string }) {
         <div style={{ padding: `0 ${pt(SIZE.margin)}` }}>
           {sheet.sections.map((s) => <Section key={s.id} section={s} color={titleColor} />)}
         </div>
-        <div className="sheet-lines" aria-hidden="true" />
       </div>
     </div>
   );

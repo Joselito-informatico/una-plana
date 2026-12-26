@@ -4,7 +4,7 @@ Haz tu currículum respondiendo una pregunta a la vez y descárgalo en PDF. Es g
 
 **Pruébalo:** https://una-plana.vercel.app
 
-![Portada de Una Plana, con un currículum de ejemplo escrito sobre una hoja de cuaderno](docs/portada.png)
+![Portada de Una Plana, con un currículum de ejemplo](docs/portada.png)
 
 ## Qué hace
 

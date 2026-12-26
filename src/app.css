@@ -1,4 +1,4 @@
-/* El mundo de la plana escolar: papel lustre amarillo, tinta de lápiz pasta, renglones y margen rojo. */
+/* Papel lustre amarillo y tinta de lápiz pasta sobre una hoja blanca. */
 :root {
   --lustre: #ffd84d;
   --lustre-soft: #fff1b8;
@@ -253,7 +253,7 @@ legend { padding: 0; }
   .design-card small { display: none; }
 }
 
-/* ── Movimiento: el ejemplo se escribe sobre los renglones una sola vez ── */
+/* ── Movimiento: el ejemplo se escribe en la hoja una sola vez ── */
 @media (prefers-reduced-motion: no-preference) {
   .welcome-written { animation: write 2.6s steps(22, end) 0.35s both; }
   .toast { animation: toast-in 0.22s cubic-bezier(0.2, 0.8, 0.3, 1); }

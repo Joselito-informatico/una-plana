@@ -27,7 +27,7 @@ export function Welcome() {
         <p className="welcome-note">Es gratis y no necesitas cuenta. Lo que escribes queda en tu navegador, no lo recibimos nosotros.</p>
       </div>
       <div className="welcome-sheet">
-        <div className="welcome-ruled" aria-hidden="true"><SheetPreview cv={emptyCv()} label="" /></div>
+        <div className="welcome-blank" aria-hidden="true"><SheetPreview cv={emptyCv()} label="" /></div>
         <div className="welcome-written"><SheetPreview cv={EXAMPLE_CV} label="Ejemplo de currículum terminado, de una persona ficticia" /></div>
       </div>
       {example && (
