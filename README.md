@@ -1,38 +1,61 @@
-# 🚀 ResumAI Studio
+# Una Plana
 
-Un editor de currículums de alto rendimiento construido con la mentalidad de un "Code Editor". Diseñado para desarrolladores y profesionales que buscan control total sobre su presentación.
+Haz tu currículum respondiendo una pregunta a la vez y descárgalo en PDF. Es gratis, no pide cuenta y está pensado para personas que no saben de diseño ni de programación.
 
-![ResumAI Preview](https://via.placeholder.com/1200x600?text=Preview+de+la+App) 
+**Pruébalo:** https://una-plana.vercel.app
 
-## ✨ Características Principales
+![Portada de Una Plana, con un currículum de ejemplo escrito sobre una hoja de cuaderno](docs/portada.png)
 
-- **Dual Engine:** Edición sincronizada en tiempo real entre JSON (Monaco Editor) y GUI (Formulario Visual).
-- **Pixel-Perfect PDF:** Motor de renderizado CSS ajustado al milímetro para A4 y Letter.
-- **ATS Panic Button:** Transforma diseños complejos en formatos lineales legibles por robots de reclutamiento.
-- **Temas Dinámicos:** Soporte para múltiples diseños (Moderno, Clásico) y paletas de colores.
-- **Privacidad Total:** Los datos viven en tu navegador (LocalStorage), nada se envía a servidores externos.
+## Qué hace
 
-## 🛠 Stack Tecnológico
+- Te guía en siete pasos: tus datos, experiencia, estudios, habilidades, presentación, revisión y descarga.
+- Muestra la hoja mientras escribes, y el PDF sale igual.
+- Avisa si falta algo o si una frase se puede mejorar. Solo sugiere, no escribe por ti.
+- Tiene tres diseños, cinco colores y hoja carta o A4.
+- El texto del PDF se puede seleccionar y copiar, para que también lo lean los filtros automáticos de las empresas.
+- Si borras algo por error, lo recuperas con Deshacer.
+- Puedes guardar una copia y abrirla en otro equipo.
 
-- **Core:** React 18 + TypeScript + Vite
-- **Estado:** Zustand (con persistencia middleware)
-- **Estilos:** Tailwind CSS + Typography
-- **Formularios:** React Hook Form + Zod (validación implícita)
-- **Editor:** @monaco-editor/react
-- **Iconos:** Lucide React
+![Paso de experiencia, con el formulario a la izquierda y la hoja a la derecha](docs/experiencia.png)
 
-## 📦 Instalación Local
+## Privacidad
+
+El currículum se guarda en tu navegador y el PDF se crea ahí mismo. No hay servidor ni base de datos. Si borras los datos del navegador también se borra el currículum, por eso existe la copia de seguridad.
+
+## Tecnologías
+
+React 19, TypeScript, Vite, Zustand y `@react-pdf/renderer`. Las pruebas usan Vitest y Testing Library.
+
+## Cómo correrlo
+
+Necesitas Node 22 o superior.
 
 ```bash
-# Clonar repositorio
-git clone [https://github.com/Joselito-informatico/resumai-studio.git]
-
-# Instalar dependencias
-npm install
-
-# Correr servidor de desarrollo
+npm ci
 npm run dev
 ```
 
-📄 Licencia
-MIT © 2024 ResumAI Studio
+| Comando | Para qué sirve |
+| --- | --- |
+| `npm run dev` | Abrir la app en modo desarrollo |
+| `npm test` | Correr las pruebas |
+| `npm run lint` | Revisar el código |
+| `npm run build` | Crear la versión para publicar |
+
+## Cómo está organizado
+
+```
+src/
+  domain/   Datos del currículum, revisión y formatos. No depende de React.
+  sheet/    La hoja: contenido, diseños y vista previa
+  pdf/      Creación del PDF
+  steps/    Los siete pasos
+  store/    Guardado en el navegador
+  ui/       Campos, avisos y ventanas
+```
+
+La vista previa y el PDF parten del mismo contenido (`src/sheet/toSheet.ts`), así no se separan cuando cambia algo.
+
+## Licencias
+
+El código usa la licencia MIT. Las fuentes Source Sans 3, Source Serif 4 y Atkinson Hyperlegible Next usan la SIL Open Font License 1.1.
