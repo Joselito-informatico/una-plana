@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { PrintSheet } from './sheet/PrintSheet';
 import { Toaster } from './ui/Toaster';
 import { useRoute } from './useRoute';
 import { Welcome } from './Welcome';
@@ -13,6 +14,7 @@ export default function App() {
     <>
       {route === 'inicio' ? <Welcome /> : <Wizard step={route} />}
       <Toaster />
+      <PrintSheet onWelcome={route === 'inicio'} />
     </>
   );
 }

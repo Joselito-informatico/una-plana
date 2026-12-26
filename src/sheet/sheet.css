@@ -40,3 +40,15 @@
     linear-gradient(#f2a4a0, #f2a4a0) calc(48 * var(--pt)) 0 / max(1px, calc(1 * var(--pt))) 100% no-repeat,
     repeating-linear-gradient(#c5d3ef00 0 calc(22 * var(--pt)), #b4c6ea calc(23 * var(--pt)), #c5d3ef00 calc(24 * var(--pt)));
 }
+
+/* Al imprimir desde el navegador sale solo la hoja, sin la página que la rodea. */
+.print-only { display: none; }
+@media print {
+  html, body { background: #fff; }
+  #root > :not(.print-only) { display: none; }
+  .print-only { display: block; }
+  .print-only .sheet { display: block; min-height: 0 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .print-only :is(.sheet-lines, .sheet-ghost) { display: none; }
+  .print-only section > div { break-inside: avoid; }
+  .print-only h3 { break-after: avoid; }
+}
