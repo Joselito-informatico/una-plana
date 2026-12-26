@@ -1,7 +1,18 @@
-import { MainLayout } from './components/MainLayout';
+import { useEffect } from 'react';
+import { Toaster } from './ui/Toaster';
+import { useRoute } from './useRoute';
+import { Welcome } from './Welcome';
+import { Wizard } from './Wizard';
 
-function App() {
-  return <MainLayout />;
+export default function App() {
+  const route = useRoute();
+  useEffect(() => {
+    if (route === 'inicio') document.title = 'Una Plana: haz tu currículum gratis';
+  }, [route]);
+  return (
+    <>
+      {route === 'inicio' ? <Welcome /> : <Wizard step={route} />}
+      <Toaster />
+    </>
+  );
 }
-
-export default App;
